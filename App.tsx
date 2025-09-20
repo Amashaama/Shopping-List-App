@@ -1,20 +1,38 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import SignInScreen from "./src/screens/SignInScreenOne";
+import SignUpScreen from "./src/screens/SignUpScreenTwo";
+import ShoppingListScreen from "./src/screens/ScreenThree";
+import React, { useEffect } from "react";
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+export type RootParamList={
+  ScreenOne:undefined;
+  ScreenTwo:undefined;
+  ScreenThree:{userEmail:string};
+  
+
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+const Stack = createNativeStackNavigator<RootParamList>();
+
+export default function App(){
+
+  
+   
+  return(
+
+    <NavigationContainer>
+      <Stack.Navigator>
+     
+        <Stack.Screen name="ScreenOne" component={SignInScreen} options={{headerShown:false}}/>
+        <Stack.Screen name="ScreenTwo" component={SignUpScreen} options={{headerShown:false}}/>
+        <Stack.Screen name="ScreenThree" component={ShoppingListScreen} options={{headerShown:false}} />
+
+      </Stack.Navigator>
+
+      
+    </NavigationContainer>
+
+
+  );
+}
